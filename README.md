@@ -1,8 +1,7 @@
 # BrainUp
 
 ## Descrição
-Plataforma web para organização de estudos com gamificação. O sistema permite criar matérias afim de definir metas e acompanhar o desempenho por meio de estatísticas.
-
+Plataforma web para organização de estudos com gamificação. O sistema permite criar matérias afim de definir metas e acompanhar o desempenho.
 ## Membros da Equipe
 - Debora Liah
 - Ana Naylane
