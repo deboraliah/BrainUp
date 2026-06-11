@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/cadastrar_materia.css' %}">
+    <title>Nova Matéria</title>
+</head>
+<body>
+
+<h1>Cadastrar Matéria</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Salvar
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'home' %}">
+    Voltar
+</a>
+
+</body>
+</html>

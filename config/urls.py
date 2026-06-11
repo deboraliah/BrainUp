@@ -16,7 +16,50 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.contrib.auth import views as auth_views
+from core.views import (
+    home,
+    cadastrar_materia,
+    excluir_materia
+)
+
+from core.views import home, cadastrar_materia
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+
+    path(
+        'admin/',
+        admin.site.urls
+    ),
+
+    path(
+        '',
+        home,
+        name='home'
+    ),
+
+    path(
+        'cadastrar/',
+        cadastrar_materia,
+        name='cadastrar_materia'
+    ),
+
+    path(
+        'login/',
+        auth_views.LoginView.as_view(
+            template_name='login.html'
+        ),
+        name='login'
+    ),
+
+    path(
+        'logout/',
+        auth_views.LogoutView.as_view(),
+        name='logout'
+    ),
+    path(
+    'excluir/<int:materia_id>/',
+    excluir_materia,
+    name='excluir_materia'
+),
 ]

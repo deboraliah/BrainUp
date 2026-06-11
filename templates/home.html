@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <title>BrainUp</title>
+</head>
+<body>
+
+<h1>Bem-vindo, {{ user.username }}</h1>
+
+<a href="{% url 'cadastrar_materia' %}">
+    Nova Matéria
+</a>
+
+|
+
+<form method="post"
+      action="{% url 'logout' %}"
+      style="display:inline;">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Sair
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Minhas Matérias</h2>
+
+{% for materia in materias %}
+
+<div>
+
+    <h3>{{ materia.nome }}</h3>
+
+    <p>{{ materia.descricao }}</p>
+
+    <p>
+        Dificuldade:
+        {{ materia.get_dificuldade_display }}
+    </p>
+
+    <p>
+        Carga Horária:
+        {{ materia.carga_horaria_desejada }}h
+    </p>
+
+    <a href="{% url 'excluir_materia' materia.id %}"
+       onclick="return confirm('Deseja realmente excluir esta matéria?')">
+        Excluir
+    </a>
+
+</div>
+
+<hr>
+
+{% empty %}
+
+<p>Nenhuma matéria cadastrada.</p>
+
+{% endfor %}
+
+</body>
+</html>

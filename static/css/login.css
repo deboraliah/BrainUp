@@ -1,0 +1,51 @@
+body{
+    background-color:#BFD7EA;
+    font-family:Arial, sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+    margin:0;
+}
+
+form{
+    background-color:white;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    width:350px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+
+    color:#0A2342;
+
+    margin-bottom:30px;
+}
+
+button{
+    width:100%;
+
+    background:#1D4E89;
+
+    color:white;
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+button:hover{
+    background:#4EA5D9;
+}
